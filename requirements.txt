@@ -1,4 +1,4 @@
-Flask
-requests
-cryptography
-playwright
+flask==3.0.3
+requests==2.32.3
+cryptography==43.0.3
+gunicorn==23.0.0
