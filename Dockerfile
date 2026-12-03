@@ -1,14 +1,8 @@
-# Use the correct Playwright image that matches your pip package version
-FROM mcr.microsoft.com/playwright/python:v1.65.3-jammy
-
+FROM python:3.11-slim
 WORKDIR /app
-
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
 COPY . .
-
 ENV PORT=8080
 EXPOSE 8080
-
-CMD ["python", "app.py"]
+CMD gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 180 app:app
